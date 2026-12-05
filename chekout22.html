@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Checkout LL Tech</title>
+    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-iconic@1.1.1/font/css/open-iconic-bootstrap.min.css">
+</head>
+<body>
+
+    <div class="jumbotron jumbotron-fluid">
+        <div class="container">
+            <h1>Ótima Escolha!</h1>
+            <p>
+                Obrigado por comprar na GRtech Inovações!
+                Preencha seus dados para efetivar a compra.
+            </p>
+        </div>
+    </div>
+    <div class="container">
+        <div class="card mb-3">
+            <div class="card-header">
+                <h2>Sua compra</h2>
+            </div>
+
+            <div class="card-body">
+                <img src="img/img22.jpg"
+                    alt="Óculos de Realidade Virtual"
+                     class="img-thumbnail mb-3">
+
+                <dl>
+                    <dt>Produto</dt>
+                    <dd>Óculos de Realidade Virtual</dd>
+
+                    <dt>Cor</dt>
+                    <dd>Branco</dd>
+
+                    <dt>DPI Máxima</dt>
+                    <dd>4000</dd>
+
+                    <dt>Preço</dt>
+                    <dd>R$ 1899,90</dd>
+                </dl>
+            <form>
+
+<fieldset>
+<legend>Dados pessoais</legend>
+<div class="form-group">
+<label for="nome">Nome completo</label>
+<input type="text" class="form-control" id="nome" name="nome">
+</div>
+<div class="form-group">
+<label for="email">Email</label>
+<div class="input-group mb-3">
+<div class="input-group-prepend">
+<span class="input-group-text">@</span>
+</div>
+<input type="email" class="form-control" id="email" name="email"
+placeholder="email@exemplo.com">
+</div>
+</div>
+<div class="form-group">
+<label for="cpf">CPF</label>
+<input type="text" class="form-control" id="cpf" name="cpf"placeholder="000.000.000-00">
+</div>
+<div class="form-group custom-control custom-checkbox">
+<input type="checkbox" class="custom-control-input" id="newsletter"
+value="sim" checked>
+<label class="custom-control-label" for="newsletter">
+Quero receber Newsletter da GRtech Inovações
+</label>
+</div>
+</fieldset>
+<button type="submit" class="btn btn-primary">
+<span class="oi oi-thumb-up"></span>
+Confirmar Pedido
+</button>
+</form>
+
+<fieldset>
+<legend>Cartão de crédito</legend>
+<div class="form-group">
+<label for="numero-cartao">Número - CVV</label>
+<input type="text" class="form-control" id="numero-cartao" name="numero-cartao">
+</div>
+<div class="form-group">
+<div class="input-group mb-3">
+<div class="input-group-prepend">
+<label class="input-group-text" for="bandeira-cartao">Bandeira</label>
+</div>
+<select class="custom-select" id="bandeira-cartao">
+<option disabled selected>Selecione uma opção...</option>
+<option value="master">MasterCard</option>
+<option value="visa">VISA</option>
+<option value="amex">American Express</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label for="validade-cartao">Validade</label>
+<input type="month" class="form-control" id="validade-cartao" name="validade-cartao">
+</div>
+</fieldset>
+            </div>
+        </div>
+    </div>
+
+    <script type="text/javascript">
+        // Exercício extra: mostra a cor e a imagem escolhidas em produtoN.html
+        var parametros = new URLSearchParams(window.location.search);
+        var corEscolhida = parametros.get('cor');
+        var imagemEscolhida = parametros.get('img');
+
+        if (imagemEscolhida) {
+            document.querySelector('.card-body img').setAttribute('src', imagemEscolhida);
+        }
+
+        if (corEscolhida) {
+            // Deixa a primeira letra maiúscula (ciano -> Ciano)
+            var corFormatada = corEscolhida.charAt(0).toUpperCase() + corEscolhida.slice(1);
+
+            // Encontra o <dt>Cor</dt> e atualiza o <dd> logo em seguida
+            var listaDetalhes = document.querySelectorAll('dl dt');
+            listaDetalhes.forEach(function (dt) {
+                if (dt.textContent.trim() === 'Cor') {
+                    dt.nextElementSibling.textContent = corFormatada;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
